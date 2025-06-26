@@ -1,30 +1,15 @@
-require('dotenv').config();
 const express = require('express');
+const cors = require('cors');
+const expenseRoutes = require('./routes/ExpenseRoutes');
+
 const app = express();
-const connectDB=require('./config/db')
-const expenseRoutes=require('./routes/ExpenseRoutes')
-const cors=require('cors');
-const PORT = process.env.PORT || 3000;
-connectDB();
-app.use(express.json());
 app.use(cors());
-app.use('/api',expenseRoutes);
+app.use(express.json());
+
+app.use('/api/expenses', expenseRoutes);
+
 app.get('/', (req, res) => {
-  res.send('<h1>Welcome to the JSON Page</h1>');
+  res.send('Welcome to the JSON Page');
 });
 
-app.get('/text', (req, res) => {
-  res.type('text/plain');
-  res.send('This is plain text.');
-});
-
-app.get('/json', (req, res) => {
-  res.json({ message: 'Hello from JSON!', status: 'success' });
-});
-
-app.use((req, res) => {
-  res.status(404).send('404 - Page not found');
-});
-app.listen(PORT, () => {
-  console.log(`✅ Server running at http://localhost:${PORT}`);
-});
+app.listen(3000, () => console.log('Server running on port 3000'));
